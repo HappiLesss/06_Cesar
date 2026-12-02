@@ -20,18 +20,28 @@ int main () {
 }
 void updatefile (const std::string& chemin, short cle)
 {
-    std::ofstream outfile;
-    outfile.open (chemin);
+    std::ofstream claire;
+    claire.open (chemin);
     std::string line;
-    while (outfile) {
-        outfile<<line<<"\n";
+    while (claire) {
+        claire<<line<<"\n";
     }
-    outfile.close();
+    claire.close();
     for (char& c : line) {
         c +=cle;
     }
     std::ofstream cryptfile;
     cryptfile.open ("chiffre.txt");
     cryptfile << line;
+    std::ofstream dechifree;
+
+    std::string line_dechifree;
+    while (cryptfile) {
+        cryptfile<<line_dechifree<<"\n";
+    }
+
     cryptfile.close();
+    dechifree.open ("dechiffre.txt");
+    dechifree<<line_dechifree;
+    dechifree.close();
 }
