@@ -7,7 +7,7 @@
 #include "iostream"
 #include "string"
 
-std::string updatefile (const string& chemin, short cle);
+void updatefile (const std::string& chemin, short cle);
 
 
 int main () {
@@ -18,13 +18,13 @@ int main () {
     updatefile (chemin,cle);
 
 }
-void updatefile (const string& chemin)
+void updatefile (const std::string& chemin, short cle)
 {
     std::ofstream outfile;
     outfile.open (chemin);
+    std::string line;
     while (outfile) {
-        std::string line;
-        std::getline (outfile, line);
+        outfile<<line<<"\n";
     }
     outfile.close();
     for (char& c : line) {
@@ -32,6 +32,6 @@ void updatefile (const string& chemin)
     }
     std::ofstream cryptfile;
     cryptfile.open ("chiffre.txt");
-    cryptfile << c;
+    cryptfile << line;
     cryptfile.close();
 }
